@@ -1,21 +1,20 @@
-![Version badge](https://img.shields.io/badge/ELK-7.13.2-blue.svg)
-[![Gitter](https://badges.gitter.im/pfelk/community.svg)](https://gitter.im/pfelk/community?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
-[![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg)](https://www.paypal.me/a3ilson)
+![Version badge](https://img.shields.io/badge/ELK-9.0.0-blue.svg)
 
-[![Star](https://img.shields.io/github/stars/pfelk/pfelk?style=plastic)](https://github.com/pfelk/pfelk/stargazers) 
-[![Fork](https://img.shields.io/github/forks/pfelk/pfelk?style=plastic)](https://github.com/pfelk/pfelk/network/members)
-[![Issues](https://img.shields.io/github/issues/pfelk/pfelk?style=plastic)](https://github.com/pfelk/pfelk/issues)
+[![](https://dcbadge.vercel.app/api/server/h3DJs2Kj8k)](https://discord.gg/h3DJs2Kj8k)
 
 [![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/3ilson)
-## Welcome to (pfSense/OPNsense) + Elastic Stack  
+
+# Elastic Integration
+- https://docs.elastic.co/en/integrations/pfsense
+
+# pfSense/OPNsense + Elastic Stack  
 ![pfelk dashboard](https://raw.githubusercontent.com/pfelk/pfelk/main/Images/Dashboard%20-%20v61.gif)
 
 ### Contents
 * [Prerequisites](#prerequisites)
 * [Key Features](#key-features)
-* [How pfelk works?](#how-pfelk-works)
+* [pfelk overview](#pfelk-overview)
 * [Installation](#installation)
-  * [ansible](#ansible-playbook)
   * [docker](#docker-compose)
   * [script installation](#script-installation-method)
   * [manual installation](#manual-installation-method)
@@ -25,9 +24,9 @@
 * [License](#license)
 
 ### Prerequisites
-- Ubuntu Server v18.04+ or Debian Server 9+ (stretch and buster tested)
-- pfSense v2.4.4+ or OPNsense 19.7.4+
-- Minimum of 4GB of RAM but recommend 32GB ([WiKi Reference](https://github.com/pfelk/pfelk/wiki/How-To:-Performance))
+- Ubuntu Server v20.04+ or Debian Server 11+ (stretch and buster tested)
+- pfSense v2.5.0+ or OPNsense 23.0+
+- Minimum of 8GB of RAM (Docker requires more) and recommend 32GB ([WiKi Reference](https://github.com/pfelk/pfelk/wiki/How-To:-Performance))
 - Setting up remote logging ([WiKi Reference](https://github.com/pfelk/pfelk/wiki/How-To:-Prerequisite-%7C--pfSense-OPNsense-Logging))
 
 **pfelk** is a highly customizable **open-source** tool for ingesting and visualizing your firewall traffic with the full power of Elasticsearch, Logstash and Kibana.
@@ -43,34 +42,32 @@
 Supported entries include:
  - pfSense/OPNSense setups
  - TCP/UDP/ICMP protocols
- - DHCP message types with dashboard (dhcpdv4)
+ - KEA-DHCP (v4/v6) message types with dashboard - in development 
+ - DHCP (v4/v6) message types with dashboard - depreciated
  - IPv4/IPv6 mapping
  - pfSense CARP data
- - openVPN log parsing
+ - openVPN with dashboard
  - Unbound DNS Resolver with dashboard and Kibana SIEM compliance
  - Suricata IDS with dashboard and Kibana SIEM compliance
  - Snort IDS with dashboard and Kibana SIEM compliance 
  - Squid with dashboard and Kibana SIEM compliance
  - HAProxy with dashboard
  - Captive Portal with dashboard
+ - NGINX with dashboard
 
 **pfelk** aims to replace the vanilla pfSense/OPNsense web UI with extended search and visualization features. You can deploy this solution via **ansible-playbook**, **docker-compose**, **bash script**, or manually.
 
-### How pfelk works?
-* ![How pfelk works](https://raw.githubusercontent.com/pfelk/pfelk/main/Images/pfELK-Overview.PNG)
+### pfelk overview
+* ![pfelk-overview](https://github.com/pfelk/pfelk/raw/main/Images/pfelk-visual.png)
 
 ### Quick start
 
 ### Installation
-#### ansible-playbook
- * Clone the [ansible-pfelk](https://github.com/pfelk/ansible-pfelk) repository
- * `$ ansible-playbook -i hosts --ask-become deploy-stack.yml`
 
 #### docker-compose
- * Clone the [docker-pfelk](https://github.com/pfelk/docker-pfelk) repository
- * Setup MaxMind
+ * [Manual Method](https://github.com/pfelk/pfelk/blob/main/install/docker.md) or [Scripted Installed](#) - Scripted Method Coming Soon
  * `$ docker-compose up`
- * [![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=MJVbLvdVtyY) Guide
+ * [![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=MJVbLvdVtyY) Guide (Update Coming Soon
 
 #### script installation method
 * Download installer script from [pfelk](https://raw.githubusercontent.com/pfelk/pfelk/main/etc/pfelk/scripts/pfelk-installer.sh) repository
@@ -78,19 +75,22 @@ Supported entries include:
 * Make script executable 
 * `$ chmod +x pfelk-installer.sh`
 * Run installer script 
-* `$ ./pfelk-installer.sh`
+* `$ sudo ./pfelk-installer.sh`
+* Configure Security [here](https://github.com/pfelk/pfelk/blob/main/install/security.md)
+* Templates [here](https://github.com/pfelk/pfelk/blob/main/install/templates.md)
 * Finish Configuring [here](https://github.com/pfelk/pfelk/blob/main/install/configuration.md)
 * [![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=qcGcsQQoPo0) Guide
 
 #### manual installation method
-* [Ubuntu 18.04 / 20.04](https://github.com/pfelk/pfelk/blob/main/install/ubuntu.md)
-* [Debian 9-10.5](https://github.com/pfelk/pfelk/blob/main/install/debian.md)
+* [Ubuntu 20.04-22.04](https://github.com/pfelk/pfelk/blob/main/install/preparation.md)
+* [Debian 11-12](https://github.com/pfelk/pfelk/blob/main/install/preparation.md)
+* [Docker](https://github.com/pfelk/pfelk/blob/main/install/docker.md)
 * [![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=_IJAAUqNVRc) Guide
 
 ### Roadmap
 This is the experimental public roadmap for the pfelk project.
 
-[See the roadmap »](https://github.com/pfelk/pfelk/projects)
+[See the roadmap »](https://github.com/orgs/pfelk/projects/11)
 
 ### Comparison to similar solutions
 [Comparisions »](https://github.com/pfelk/pfelk/wiki/Comparison)

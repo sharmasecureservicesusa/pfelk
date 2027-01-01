@@ -1,83 +1,19 @@
 # Configuring 
 ## Table of Contents
-- [Templates](#one-templates)
-  - [Manual-Method](#a-manual-method)
-  - [Scripted-Method](#b-scripted-method-page_with_curl)
-- [Dashboards](#two-dashboards)
-  - [Manual-Method](#a-manual-method-1)
-  - [Scripted-Method](#b-scripted-method-page_with_curl-1)
-- [Firewall](#three-firewall)
-  - [OPNsense](#b-opnsense)
-  - [pfSense](#a-pfsense)
-    - [Suricata](#four-suricata---optional)
-    - [Snort](#five-snort---optional)
-    - [HAProxy](#six-haproxy---optional)
-    - [Squid](#seven-squid---optional)
-    - [Unbound](#eight-Unbound---optional)
-- [Extras](#eight-extras---optional)
-- [Finished](#nine-finished)
+- [Firewall](#zero-firewall)
+  - [OPNsense](#a-opnsense)
+  - [pfSense](#b-pfsense)
+    - [Suricata](#one-suricata---optional)
+    - [Snort](#two-snort---optional)
+    - [Proxy](#three-proxy---optional)
+      - [HAProxy](#a-haproxy---opnsense)
+      - [NGINX](#b-nginx---opnsense)
+    - [Squid](#four-squid---optional)
+    - [Unbound](#five-unbound---optional)
+- [Extras](#six-extras---optional)
+- [Finished](#seven-finished)
 
-# :one: Templates
- :triangular_flag_on_post: This step may be omited, it you installed utilzing the [pflek-installer.sh](https://raw.githubusercontent.com/pfelk/pfelk/main/etc/pfelk/scripts/pfelk-template-installer.sh) script :page_with_curl:
-- ### :a: Manual Method
-  1. In your web browser navigate to the pfELK IP address using port 5601 (ex: 192.168.0.1:5601)
-  2. Click ☰ in the upper left corner
-  3. Click on _Dev Tools_ located near the bottom under the _Management_ heading
-  4. Paste the contents of each template file located in the [template :file_folder:](https://github.com/pfelk/pfelk/tree/main/etc/pfelk/templates) and links below
-    - Component Templates
-    - :small_red_triangle: **NOTE** _Component Templates must be installed first and in sequential order (e.g. pfelk-settings, pfelk-mappings-ecs etc...)_
-      - [pfelk-settings](https://raw.githubusercontent.com/pfelk/pfelk/main/etc/pfelk/templates/pfelk-settings) - Install First
-      - [pfelk-mappings-ecs](https://raw.githubusercontent.com/pfelk/pfelk/main/etc/pfelk/templates/pfelk-mappings-ecs) - Install Second
-      - [pfelk-ilm](https://raw.githubusercontent.com/pfelk/pfelk/main/etc/pfelk/templates/pfelk-ilm) - Install Third
-    - Index Templates
-      - Click the green triangle after pasting the contents (one at a time) into the console
-        - [pfelk](https://raw.githubusercontent.com/pfelk/pfelk/main/etc/pfelk/templates/pfelk)
-        - [pfelk-dhcp](https://raw.githubusercontent.com/pfelk/pfelk/main/etc/pfelk/templates/pfelk-dhcp)
-        - [pfelk-haproxy](https://raw.githubusercontent.com/pfelk/pfelk/main/etc/pfelk/templates/pfelk-haproxy)
-        - [pfelk-suricata](https://raw.githubusercontent.com/pfelk/pfelk/main/etc/pfelk/templates/pfelk-suricata)
-  5. :pushpin: References
-      - [:movie_camera: YouTube Guide](https://youtu.be/KV27ouVUGuc?t=6)
-
-- ### :b: Scripted Method :page_with_curl:
-  1. Download the pfelk-template-installer
-      - `wget https://raw.githubusercontent.com/pfelk/pfelk/main/etc/pfelk/scripts/pfelk-template-installer.sh`
-  2. Make the file executable 
-      - `sudo chmod +x pfelk-template-installer.sh`
-  3. Execute the file
-      - `sudo ./pfelk-template-installer.sh`
-  4. :pushpin:  References
-      - [:movie_camera: YouTube Guide](https://youtu.be/KV27ouVUGuc?t=60)
-
-# :two: Dashboards 
- :triangular_flag_on_post: This step may be omited, it you installed utilzing the [pflek-installer.sh](https://raw.githubusercontent.com/pfelk/pfelk/main/etc/pfelk/scripts/pfelk-dashboard-installer.sh) script :page_with_curl:
-- ### :a: Manual Method
-  1. In your web browser go to the pfELK IP address followed by port 5601 (e.g. 192.168.0.1:5601)
-  2. Click the menu icon (☰ three horizontal lines) in the upper left
-  3. Under _Management_ click -> _Stack Management_ 
-  4. Under _Kibana_ click -> _Saved Objects_
-  5. The dashboards are located in the [dashboard :file_folder:](https://github.com/pfelk/pfelk/tree/main/etc/pfelk/dashboard) and linked below
-  6. Import one at a time by clicking the import button in the top-right corner
-      - [Firewall Dashboard](https://raw.githubusercontent.com/pfelk/pfelk/main/etc/pfelk/dashboard/v20.2-firewall.ndjson)
-      - [DHCP Dashboard](https://raw.githubusercontent.com/pfelk/pfelk/main/etc/pfelk/dashboard/v20.2-dhcp.ndjson) - DHCPv4
-      - [HAProxy Dashboard](https://raw.githubusercontent.com/pfelk/pfelk/main/etc/pfelk/dashboard/v20.2-haproxy.ndjson)
-      - [Unbound Dashboard](https://raw.githubusercontent.com/pfelk/pfelk/main/etc/pfelk/dashboard/v20.2-unbound.ndjson)
-      - [Snort Dashboard](https://raw.githubusercontent.com/pfelk/pfelk/main/etc/pfelk/dashboard/v20.2-snort.ndjson)
-      - [Squid Dashboard](https://raw.githubusercontent.com/pfelk/pfelk/main/etc/pfelk/dashboard/v20.2-squid.ndjson)
-      - [Suricata Dashboard](https://raw.githubusercontent.com/pfelk/pfelk/main/etc/pfelk/dashboard/v20.2-suricata.ndjson)
-  7. :pushpin: References
-      - [:movie_camera: YouTube Guide](https://youtu.be/KV27ouVUGuc?t=281)
-
-- ### :b: Scripted Method :page_with_curl:
-  1. Download the pfelk-dashboard-installer
-      - `wget https://raw.githubusercontent.com/pfelk/pfelk/main/etc/pfelk/scripts/pfelk-dashboard-installer.sh`
-  2. Make the file executable 
-      - `sudo chmod +x pfelk-dashboard-installer.sh`
-  3. Execute the file
-      - `sudo ./pfelk-dashboard-installer.sh`
-  4. :pushpin: References
-      - [:movie_camera: YouTube Guide](https://youtu.be/KV27ouVUGuc?t=228)
-      
-# :three: Firewall 
+# :zero: Firewall 
 - ### :a: OPNsense 
   1. Navigate to _System -> Settings -> Logging/Targets_
   2. Add a new _Logging/Target_ (Click the plus icon)
@@ -92,7 +28,6 @@
   3. :pushpin: References
       - :o: [Screenshot](https://raw.githubusercontent.com/pfelk/pfelk/main/Images/opnsense-remote.png)
       - [:movie_camera: YouTube Guide](https://youtu.be/KV27ouVUGuc?t=369)
-      - [WiKi Reference](https://github.com/pfelk/pfelk/wiki/How-To:-Prerequisite-%7C--pfSense-OPNsense-Logging)
 
 - ### :b: pfSense 
   1. Navigate to _Status -> System Logs_, then click on _Settings_
@@ -103,9 +38,8 @@
   6. Click Save
   7. :pushpin: References
       - :o: [Screenshot](https://raw.githubusercontent.com/pfelk/pfelk/main/Images/pfsenselogs.png)
-      - [WiKi Reference](https://github.com/pfelk/pfelk/wiki/How-To:-Prerequisite-%7C--pfSense-OPNsense-Logging)
 
-## :four: Suricata - (Optional)
+## :one: Suricata - (Optional)
 - ### :a: OPNsense     
  1. In OPNsense navigate to _Services -> Intrusion Detection -> Administration_
      - Enable = [X]
@@ -114,7 +48,7 @@
      - Enable syslog alerts = [ ] or [X]
      - Enable eve syslog output [X]
      - Pattern matcher = Default / Aho-Corasick /Hyperscan
-     - Interfaces = Select As Nessessary (must have at least one or nothing will be detected)
+     - Interfaces = Select As Necessary (must have at least one or nothing will be detected)
      - Rotate log = Default / Weekly / Daily
      - Save logs = Any Value You Desire
      - Click Apply
@@ -135,7 +69,7 @@
   4. :pushpin: References
      - :x: In-Depth Guide Located [Here](https://github.com/pfelk/pfelk/wiki/How-To:-Suricata-on-pfSense)
 
-## :five: Snort - (Optional)
+## :two: Snort - (Optional)
 - ### :a: pfSense - Only
    1. Navigate to _Services -> Snort -> Snort Interfaces_
    2. For each configured interface, click on the pencil, to the right, to edit (repeat these steps for each)
@@ -144,10 +78,10 @@
    5. :pushpin:  References 
        - :o: [Screenshot](https://raw.githubusercontent.com/pfelk/pfelk/main/Images/snort-log-settings.png)
 
-## :six: HAProxy - (Optional)
-- ### :a: OPNsense
+## :three: Proxy - (Optional)
+- ### :a: HAProxy - (OPNsense)
    1. Navigate to _Services -> HAProxy -> Settings -> Settings -> Logging Configuration_
-   2. Log Host = Enter the IP address of where pfELK is installed and the Port 5190 (e.g. 192.168.100.50:5190)
+   2. Log Host = Enter the IP address of where pfELK is installed and the Port 5140 (e.g. 192.168.100.50:5140)
    3. Syslog facility = local0[default]
    4. Filter syslog level = info[default]
    5. Add the _httplog_ under _HAProxy -> Settings -> Virtual Services -> Public Servers_ -> edit your public service
@@ -155,8 +89,19 @@
    7. Under _Option pass-through_ add _option httplog_
    8. :pushpin: References
        - :o: [Screenshot](https://raw.githubusercontent.com/pfelk/pfelk/main/Images/opnsense_haproxy_http_log.PNG)
-     
-## :seven: Squid - (Optional)
+       
+- ### :b: NGINX - (OPNsense)
+   1. Navigate to _Services -> Nginx -> Other -> SYSLOG Targets_
+   2. Host = Enter the IP address of where pfELK is installed and the Port 5140 (e.g. 192.168.100.50:5140)
+   3. Facility = local0
+   4. Filter syslog level = info
+   5. Add the created syslog target to your HTTP Server(s) under _HTTP(S) -> HTTP Server -> Select Server -> advanced mode -> SYSLOG Targets_
+   6. Enable Extended Log on same page under _Access Log Format_ -> _Extended_
+   
+- ### :b: NGINX - (pfSense)
+   - [WiKi Reference](https://github.com/pfelk/pfelk/wiki/How-To:-NGINX-on-pfSense)
+   
+## :four: Squid - (Optional)
 - ### :a: OPNsense
    1. In OPNsense navigate to _Services -> Web Proxy -> Administration -> General Proxy Settings_
    2. Enable _advanced mode_
@@ -164,7 +109,7 @@
    4. :pushpin: References
        - :o: [Screenshot](https://raw.githubusercontent.com/pfelk/pfelk/main/Images/opnsense_squid_syslog.PNG)
 
-## :eight: Unbound - (Optional)
+## :five: Unbound - (Optional)
 - ### :a: OPNsense
    1. In OPNsense navigate to _Services -> Unbound DNS -> Advanced_
    2. Log level verbosity = ```Level 0```
@@ -184,13 +129,13 @@
    3. Navigate to **Services>>DNS Resolver>>Advance Settings**
    4. Set **Log Level** to `Level 0`: No Logging**
 
-## :eight: Extras - (Optional)
+## :six: Extras - (Optional)
 - ### :a: Grafana Dashborads (Externally Supported)
   - Visit [here](https://github.com/b4b857f6ee/opnsense_grafana_dashboard) to install/configure Grafana Dashboard
 - ### :b: Microsoft Azure Sentinel (Externally Supported)
   - Visit [here](https://github.com/noodlemctwoodle/pfsense-azure-sentinel) to configure for Azure Sentinel
  
-# :nine: Finished
-- ### :clock5: Wait a few mintues after configuring the above and explore the enriched visualizations.
+# 🏁 Finished
+- ### :clock5: Wait a few minutes after configuring the above and explore the enriched visualizations.
 
-:end:
+<sub>[Preparation](preparation.md)</sub> • <sub>[Install](install.md)</sub> • <sub>[Security](security.md)</sub> • <sub>[Templates](templates.md)</sub> • **[Configuration](configuration.md)**

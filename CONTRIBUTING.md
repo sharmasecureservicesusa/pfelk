@@ -29,8 +29,8 @@ Please help improve documentation with your inputs to our READMEs, examples, and
 #### Bugs :beetle:
 
 **Before submitting a bug report:**
-* Ensure you are submitting this issue to the correct repository, since we have one for all individual deployments (pfelk, ansible-pfelk, docker-pfelk) listed here: https://github.com/3ilson
-* Ensure the bug was not already reported by searching for [existing issues in pfELK](https://github.com/a3ilson/pfelk/issues)
+* Ensure you are submitting this issue to the correct repository, since we have one for all individual deployments (pfelk, ansible-pfelk, docker-pfelk) listed here: https://github.com/pfelk/pfelk
+* Ensure the bug was not already reported by searching for [existing issues in pfELK](https://github.com/pfelk/pfelk/issues)
   * If an issue is already open, comment to that issue and provide any additional details, to assist.
 * Check the [FAQs](#) for common questions and problems <<<-coming soon->>>
 
@@ -39,7 +39,7 @@ Bugs and issues are tracked as [GitHub Issues](https://github.com/a3ilson/pfelk/
 * Ensure the title captures the subject of the issue
 * Describe the exact procedures in replicating the issue(s)
 * Explain the issue(s)
-* Fill out the [Bug/Error template](https://github.com/a3ilson/pfelk/issues/new/choose) 
+* Fill out the [Bug/Error template](https://github.com/pfelk/pfelk/issues/new/choose) 
 
 #### Feature Requests :sparkles:
 
@@ -50,7 +50,7 @@ Feature requests are tracked as [GitHub Issues](https://github.com/a3ilson/pfelk
 * Ensure the title captures the subject of the requested feature
 * Describe the feature in as much detail as possible
 * Provide examples to help us understand the requested feature(s)
-* Follow the directions in the [feature template](https://github.com/a3ilson/pfelk/issues/new/choose)
+* Follow the directions in the [feature template](https://github.com/pfelk/pfelk/issues/new/choose)
 
 #### Pull Requests 
 
@@ -60,6 +60,3 @@ Feature requests are tracked as [GitHub Issues](https://github.com/a3ilson/pfelk
 * Describe the problem and solution
 * Reference and include the issue number(s)
 * Verify any and all changes were extensively tested
-
-If this helped, feel free to make a contribution:
-[![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg)](https://www.paypal.me/a3ilson) 

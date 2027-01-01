@@ -1,8 +1,8 @@
 # pipelines.yml
 ################################################################################
-# Version: 21.03                                                               #
-# Required: Yes (DOCKER ONLY                                                   #
-# Description: This is a required file for a Docker installation               #
+# Version: 23.08                                                               #
+# Required: True (Docker)                                                      #
+# Description: This is a required file for a pfelk installation                #
 # This file is where you define your pipelines. You can define multiple.       #
 # For more information on multiple pipelines, see the documentation:           #
 #   https://www.elastic.co/guide/en/logstash/current/multiple-pipelines.html   #
@@ -10,4 +10,5 @@
 ################################################################################
 #
 - pipeline.id: pfelk
-  path.config: "/usr/share/pfelk/conf.d/*.conf"
+  path.config: "/etc/pfelk/conf.d/*.pfelk"
+  pipeline.ecs_compatibility: v8 #Disable if not running Elastic v8+

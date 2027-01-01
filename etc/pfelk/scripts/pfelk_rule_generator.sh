@@ -77,7 +77,7 @@ firewall_opt(){
 }
 
 opnsense_pfctl(){
-  pfctl -vv -sr | grep label | sed -r 's/@([[:digit:]]+).*"([^"]{32})"/"\2","\1"/g' | sort -k 1.1 > /tmp/pfelk_rules_pfctl.tmp
+  pfctl -vv -sr | grep label | sed -r 's/@([[:digit:]]+).*"([^"]{32})".*/"\2","\1"/g' | sort -k 1.1 > /tmp/pfelk_rules_pfctl.tmp
 }
 
 opnsense_opt1(){
@@ -130,7 +130,7 @@ output(){
   fi
   if [ "$3" = "help" ]
   then
-    printf "Now go to your pfELK server and paste the results from ${yellow}${path}${normal} into ${blue}/etc/logstash/conf.d/databases/rule-names.csv${normal}\n";
+    printf "Now go to your pfELK server and paste the results from ${yellow}${path}${normal} into ${blue}/etc/pfelk/databases/rule-names.csv${normal}\n";
   fi
   rm /tmp/pfelk_rules*
 }
